@@ -1,0 +1,245 @@
+@import url("https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..800;1,300..800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Host Grotesk", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Variables */
+:root {
+  --brand-color: #78081c;
+  --background-color: #f0f0f0;
+  ---highlight-red: #de0f34;
+  --dark-red: #871717;
+  --off-grey: #404040;
+  --black-color: #2f2b2b;
+}
+
+body {
+  background-image: url("new-assets/Noise.webp");
+  background-repeat: repeat;
+}
+
+a {
+  text-decoration: none;
+}
+
+.container {
+  padding: 4rem 0;
+}
+
+.row {
+  padding: 0 24px;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* nav */
+nav {
+  position: fixed;
+  top: 45px;
+  right: 24px;
+  z-index: 100;
+  color: #fff;
+  mix-blend-mode: exclusion;
+}
+
+/* Buttons */
+.booking-btn {
+  color: white;
+  display: flex;
+  gap: 4px;
+}
+
+.booking-text {
+  color: inherit;
+}
+
+.booking-arrow {
+  stroke: inherit;
+  transition: transform 500ms ease;
+}
+
+.booking-btn:hover .booking-arrow {
+  transform: rotate(45deg);
+}
+
+/* Hero Section */
+.title-container {
+  position: absolute;
+  z-index: 5;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+.jeju-name {
+  width: 100%;
+  color: #fff;
+}
+
+.title {
+  color: #fff;
+  text-align: center;
+  font-weight: 200;
+  font-size: 24px;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.jeju-video {
+  position: absolute;
+  width: 100%;
+  scale: 1;
+  top: -800px;
+  z-index: 2;
+}
+
+.video-opacity {
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  width: 100%;
+  z-index: 3;
+  opacity: 0.65;
+}
+
+.specs-container {
+  position: absolute;
+  bottom: 80px;
+  z-index: 5;
+
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 32px;
+}
+
+.specs-container p {
+  color: #fff;
+}
+
+.promo-banner {
+  position: fixed;
+  background-color: var(--brand-color);
+  color: #fff;
+  bottom: 16px;
+  z-index: 100;
+  left: 24px;
+  right: 24px;
+  text-align: center;
+  padding: 8px;
+  border-radius: 4px;
+}
+
+/* about Section */
+.jeju-about-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  font-size: 90px;
+}
+
+.jeju-about-video {
+  width: 200px;
+  border-radius: 4px;
+}
+
+.about-text-container {
+  margin-top: 32px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-text-container p {
+  width: 600px;
+}
+
+.gallery-text {
+  color: var(---highlight-red);
+  font-style: italic;
+  margin-top: 32px;
+}
+
+/* gallery */
+.track-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: clip;
+}
+
+.gallery-track {
+  z-index: 5;
+  position: relative;
+  margin-top: 120px;
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  animation: scroll 24s linear infinite;
+}
+
+.gallery-item {
+  position: relative;
+  flex: 0 0 auto;
+  text-align: left;
+}
+
+.gallery-item img {
+  width: 280px;
+  height: 350px; /* Adjust image size */
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 300ms ease;
+  animation: img-change 800ms linear forwards;
+}
+
+@keyframes img-change {
+  from {
+    height: 0;
+  }
+  top {
+    height: 350px;
+  }
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 8px));
+  }
+}
+
+.by-artist {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font-size: 12px;
+  background-color: var(--gold-color);
+  padding: 8px;
+  border-radius: var(--corner-radius);
+  transition: background-color 300ms ease;
+  animation: show-artists 4s ease forwards;
+}
